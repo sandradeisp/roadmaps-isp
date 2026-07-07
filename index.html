@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmaps ISP · Sesión de alineación</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F4F6; --panel:#FFFFFF; --ink:#16232E; --ink2:#4A5B69; --line:#DCE1E6;
+  --teal:#0E6E68; --teal-d:#0A524D; --teal-soft:#E3F0EE;
+  --aligned:#15803D; --aligned-soft:#E4F1E8;
+  --partial:#B45309; --partial-soft:#F6EBDA;
+  --notaligned:#B4232A; --notaligned-soft:#F5E3E4;
+  --na:#5B6875; --na-soft:#E8EBEE;
+  --yes:#0E6E68; --no:#7A5CB0;
+  --shadow:0 1px 2px rgba(20,35,46,.06),0 6px 20px rgba(20,35,46,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(243,244,246,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:'Space Grotesk';font-weight:700;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand .dot{width:11px;height:11px;border-radius:3px;background:var(--teal)}
+.role-tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;border:1px solid var(--line);color:var(--ink2);background:#fff}
+.role-tag.fac{color:var(--teal-d);background:var(--teal-soft);border-color:transparent}
+.spacer{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+label.fld{display:block;font-weight:600;font-size:13px;margin:0 0 6px;color:var(--ink)}
+input[type=text],input[type=password]{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-weight:600;font-size:14px;padding:11px 18px;border-radius:9px;border:1px solid transparent;cursor:pointer;transition:.12s;background:var(--teal);color:#fff}
+.btn:hover{background:var(--teal-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{background:#F7F8F9;border-color:#C7CED4}
+.btn.ghost{background:transparent;color:var(--teal-d);padding:8px 10px}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 13px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:20px}
+.pill.A{background:var(--aligned-soft);color:var(--aligned)}
+.pill.PA{background:var(--partial-soft);color:var(--partial)}
+.pill.NA{background:var(--notaligned-soft);color:var(--notaligned)}
+.pill.NAPL{background:var(--na-soft);color:var(--na)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-d)}
+.ind-code{font-family:'Space Grotesk';font-weight:700;font-size:26px;color:var(--ink)}
+.crit{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.qcard{border:1px solid var(--line);border-radius:11px;padding:15px 16px;margin-bottom:11px;background:#fff}
+.qcard.answered{border-color:var(--teal);background:#FBFDFC}
+.qnum{font-family:'Space Grotesk';font-weight:700;font-size:13px;color:var(--teal-d);margin-bottom:5px}
+.qtext{font-size:14.5px;line-height:1.45;margin-bottom:13px}
+.yn{display:flex;gap:9px}
+.yn .btn{flex:1}
+.btn.yesbtn{background:#fff;color:var(--yes);border-color:#BFD8D5}
+.btn.yesbtn.on{background:var(--yes);color:#fff;border-color:transparent}
+.btn.nobtn{background:#fff;color:var(--no);border-color:#D2C7E6}
+.btn.nobtn.on{background:var(--no);color:#fff;border-color:transparent}
+.count-row{display:flex;gap:8px;margin-top:11px}
+.cbar{flex:1;border-radius:8px;padding:8px 10px;font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.cbar.y{background:var(--teal-soft);color:var(--teal-d)}
+.cbar.n{background:#EEE8F6;color:#5A3E8F}
+.cbar .big{font-family:'Space Grotesk';font-size:17px;font-weight:700}
+.majtag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px}
+.majtag.y{background:var(--teal);color:#fff}
+.majtag.n{background:var(--no);color:#fff}
+.majtag.tie{background:#C99A2E;color:#fff}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rm-btn{text-align:left;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:.12s}
+.rm-btn:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.rm-btn .rn{font-family:'Space Grotesk';font-weight:700;font-size:16px;margin-bottom:3px}
+.rm-btn .ri{font-size:12px;color:var(--ink2)}
+.prog{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);margin-bottom:14px;flex-wrap:wrap}
+.chipbar{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.chip{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:'Space Grotesk';border:1px solid var(--line);color:var(--ink2);background:#fff;cursor:pointer}
+.chip.done.A{background:var(--aligned-soft);color:var(--aligned);border-color:transparent}
+.chip.done.PA{background:var(--partial-soft);color:var(--partial);border-color:transparent}
+.chip.done.NA{background:var(--notaligned-soft);color:var(--notaligned);border-color:transparent}
+.chip.done.NAPL{background:var(--na-soft);color:var(--na);border-color:transparent}
+.chip.current{outline:2px solid var(--teal);outline-offset:1px}
+.result-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.result-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:6px 8px;border-bottom:1px solid var(--line)}
+.result-table td{padding:8px;border-bottom:1px solid #EEF1F3;vertical-align:top}
+.pct-big{font-family:'Space Grotesk';font-weight:700;font-size:44px;line-height:1;color:var(--teal-d)}
+.banner{padding:12px 15px;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.banner.info{background:var(--teal-soft);color:var(--teal-d)}
+.banner.warn{background:var(--partial-soft);color:var(--partial)}
+.overlay{position:fixed;inset:0;background:rgba(20,35,46,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.hide{display:none!important}
+.wait{text-align:center;padding:40px 20px;color:var(--ink2)}
+.pulse{width:44px;height:44px;border-radius:50%;border:3px solid var(--teal-soft);border-top-color:var(--teal);margin:0 auto 16px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+@media(max-width:560px){.sel-grid,.grid2{grid-template-columns:1fr}.wrap{padding:16px 12px 80px}.ind-code{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="dot"></span>Roadmaps ISP</div>
+  <span id="roleTag" class="role-tag hide"></span>
+  <span id="sessTag" class="role-tag hide"></span>
+  <div class="spacer"></div>
+  <button id="btnLeave" class="btn ghost sm hide" onclick="leaveSession()">Salir</button>
+</div>
+<div class="wrap" id="app"></div>
+
+<!-- Modal genérico -->
+<div id="overlay" class="overlay hide"><div class="modal" id="modalBody"></div></div>
+
+<script>
+// Datos extraídos textualmente de los roadmaps oficiales ISP (archivos del proyecto).
+// Preguntas de reflexión en inglés (idioma oficial de la plataforma); interfaz en español.
+window.ROADMAPS = {
+  ML: {
+    name: "Multilingualism",
+    objective: "All ISP graduates achieve certified language proficiency in at least one additional language and are able to access further education in a destination of choice.",
+    indicators: [
+      { id: "2a", crit: "Criterion 2: Shared Ideas", desc: "The school articulates and shares its ideas for multilingual learning through its language profile, vision and provision.", q: [
+        "Does your school have an agreed vision statement and policy for multilingualism that is visible and shared with stakeholders (e.g. available on the school website, referred to in meetings, shared with staff and parents/carers)?",
+        "Does your school create a language profile for each new multilingual learner at admission, which identifies the student's home and additional languages, their proficiency in each, and where possible, the language levels they require to achieve their long-term goals after finishing school?",
+        "Does your school have clear learning pathways for multilingual learners to develop both Basic Interpersonal Communication Skills (BICS) and Cognitive Academic Language Proficiency (CALP)?" ] },
+      { id: "2c", crit: "Criterion 2: Shared Ideas", desc: "The school's shared ideas for multilingualism and its self-evaluation inform priorities, targets and action steps which link directly to LIP/SIP.", q: [
+        "Does your school produce a set of measurable targets and actions to improve against the Multilingualism Roadmap each year?",
+        "Does your school re-visit targets and actions regularly throughout the year to monitor progress, adjust actions and measure improvements in multilingual learning?",
+        "Does your school's learning design template require language learning outcomes for units of work and individual lessons in all subjects?" ] },
+      { id: "2e", crit: "Criterion 2: Shared Ideas", desc: "Members of the school community understand and actively support the school's approach to helping students flourish.", q: [
+        "Does onboarding for new teachers include an introduction to your school's vision, policy and strategy for multilingualism?",
+        "Does your school have a clear process for regularly auditing and monitoring teachers' knowledge, skills and understanding of multilingualism (e.g. through Learning Visits, Learning Hub engagement, surveys, etc.)?",
+        "Does your school conduct Learning Visits that intentionally focus on multilingualism and language as positive factors or barriers affecting learning?" ] },
+      { id: "3c", crit: "Criterion 3: A Focus on Learners and Learning", desc: "Leaders and teachers commit to 'getting better' through reflective professional learning and inquiry for multilingual students.", q: [
+        "Does your school have a defined induction programme for new multilingual students to support their socio-emotional wellbeing and their ability to make both social and academic connections?",
+        "Is a 'multilingual habitus' consistently evident in learning spaces and processes across all ages and stages at your school?",
+        "Are most teachers able to articulate their role in providing universal support for multilingual learners which aligns with the Multi-tiered System of Support in the ISP Multilingualism Professional Learning Pathway?" ] },
+      { id: "4a", crit: "Criterion 4: Learning & Teaching", desc: "Multilingual learners and their learning are central to the design and facilitation of learning outcomes, content and experiences.", q: [
+        "Do most teachers in your school know, or have an opportunity to learn, how to design learning experiences which intentionally remove language barriers to learning?",
+        "Are there regular, scheduled opportunities for leaders, the Multilingualism Lead, teachers and departments across the school to design learning experiences that meet the needs of multilingual learners?",
+        "Does your school maintain and regularly update a repository of resources which supports teachers to scaffold and structure learning for multilingual students across the curriculum?" ] },
+      { id: "4f", crit: "Criterion 4: Learning & Teaching", desc: "Multilingual learners make progress through personalised learning and identification and removal of barriers.", q: [
+        "Has your school demonstrated an increase in the percentage of graduates/natural school leavers with proficiency in a second world language at or above the targeted level (e.g. CEFR B2 for High School graduates)?",
+        "Does the evidence from Learning Visits demonstrate that personalisation/differentiation is consistently a positive factor impacting multilingual students' learning?",
+        "Does your school have evidence that demonstrates that most multilingual students make progress across the curriculum over time, at a similar rate to most of their peer group?" ] },
+      { id: "5a", crit: "Criterion 5: Evidence of Learning", desc: "Leaders, teachers, students and parents/carers know the tools and processes used to gather evidence of language learning.", q: [
+        "Has your school mapped language proficiency assessments clearly at all ages and stages, identifying which tests are used, when they happen and what data will be generated from each one?",
+        "Does your school have an established procedure for analysing and using language proficiency assessment data to improve learning?",
+        "Does your school effectively communicate to all teachers and parents/carers how learners' language proficiency is assessed and monitored, including at entry and exit points from intensive/targeted support programmes?" ] },
+      { id: "5c", crit: "Criterion 5: Evidence of Learning", desc: "Evidence of learning from standardised and external assessments enables schools to evaluate progress and attainment against benchmarks.", q: [
+        "Does your school use a language screening assessment on admission, aligned with CEFR, ACTFL or Bell Foundation Framework, to record the entry-level language proficiency of multilingual students?",
+        "Does your school maintain a record of each multilingual learner's profile, including proficiency on admission and ongoing standardised and/or external assessments (e.g. MAP, GL, GCSE, IB Diploma), to report on progress and attainment compared to benchmarks?",
+        "Does your school use evidence of learning from standardised assessments to determine the best pathways for multilingual students from one phase of the school to the next?" ] },
+      { id: "6e", crit: "Criterion 6: Leadership for Learning", desc: "The quality of learning and teaching gets better by empowering the community to continuously improve their KSU about multilingual learners.", q: [
+        "Does your school use the ISP Multilingualism Lead Role Profile to drive recruitment, selection and development of effective leaders?",
+        "Does your school have a qualified and trained Multilingualism Lead with 30-50% of contracted hours dedicated to the role? (ISP recommends 1 Lead per 500 students)",
+        "Does your school have an annual performance development cycle, such as ISP's TLSE, that ensures ongoing reflection and identification of professional learning needs related to multilingualism?" ] },
+      { id: "7d", crit: "Criterion 7: Learning Spaces", desc: "Teachers and leaders have shared agreements about the design and use of learning spaces for multilingual learners.", q: [
+        "Do communal areas and classrooms visibly acknowledge and celebrate learners' identities by representing their languages, nationalities and cultural artefacts?",
+        "Is there consistency in how classrooms and communal areas are designed to support multilingual students' learning needs (e.g. using multilingual word walls, signage, and flashcards)?",
+        "Are there regular opportunities for multilingual learners to demonstrate and accelerate their language learning in a range of formats and spaces, such as through exhibitions, ILOS activities, school assemblies, and other events?" ] },
+      { id: "8a", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers know the school's shared ideas about multilingual learners and their roles in supporting their child.", q: [
+        "Does your school provide parents/carers with a clear overview of language learning pathways and processes to ensure realistic expectations of the time and commitment required to reach proficiency (CALP) in the MLOE?",
+        "Does your school clearly communicate to parents/carers the importance of using and supporting learners' first language(s) at home and the evidenced relationship between academic proficiency in home languages and academic achievement in the MLOE?",
+        "Does your school communicate proactively with parents/carers to ensure structured learning is in place to support the development of CALP in their child's home language(s)?" ] },
+      { id: "8e", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school has structures to induct and welcome new multilingual families into the community.", q: [
+        "Does your school have systems and processes to connect new families to existing school communities with shared languages and ensure their successful induction and integration?",
+        "Does your school ensure that all communications and events (particularly those related to language learning) are promoted and accessible to multilingual families (e.g. using translators, translations, adaptation of language, infographics)?",
+        "Does your school provide a regular and varied programme of events which aims to acknowledge, celebrate and promote the cultures, languages and identities of all multilingual families within the school?" ] }
+    ]
+  },
+  ILOS: {
+    name: "International Learning Opportunities",
+    objective: "Every ISP school offers their students an inclusive portfolio of international learning experiences that develop an international mindset and build life competencies through a range of beyond-the-classroom programmes.",
+    indicators: [
+      { id: "2a", crit: "Criterion 2: Shared Ideas", desc: "The school is explicit about the value of international learning opportunities and how they align with beliefs about learning.", q: [
+        "When sharing your school's set of life competencies, values, or learner attributes, do you intentionally refer to international opportunities as a means of developing life skills?",
+        "Does your school promote the link between international opportunities and life competencies (e.g. in admissions, newsletters, displays, assemblies, social media, parent evenings, websites, alumni events, testimonials)?" ] },
+      { id: "2b", crit: "Criterion 2: Shared Ideas", desc: "The school knows what international learning opportunities are and understands why they are important.", q: [
+        "Does your school offer a variety of international opportunities that link to your school's life competencies, values, or learner attributes across all ages and stages?",
+        "Does your school's marketing plan include the international opportunities offered in your school?" ] },
+      { id: "2d", crit: "Criterion 2: Shared Ideas", desc: "The school's shared ideas and life competencies are demonstrated through students' actions, behaviours and attitudes.", q: [
+        "Does your school have examples of students' behaviours and attitude towards learning changing as a result of their participation in international opportunities?",
+        "Do you have examples of students transferring the knowledge, skills, and understanding gained from international opportunities to other areas of everyday school life?" ] },
+      { id: "3d", crit: "Criterion 3: A Focus on Learners and Learning", desc: "The school has mapped a range of international learning opportunities at each age and stage (Stages 1-4; Ages 4-18).", q: [
+        "Does your school have a clearly mapped range of international learning opportunities for each age and stage (Stages 1 to 4; Ages 4-18) which is relevant to your school's context?",
+        "Does your school have any numerical, observational, or perceptional data that shows a positive relationship between international opportunities and academic achievement?",
+        "Does the school have any numerical, observational, or perceptional data that shows a positive relationship between international opportunities and Multilingualism?",
+        "Does the school have any numerical, observational, or perceptional data that shows a positive relationship between international opportunities and your school's set of Life Competencies?" ] },
+      { id: "3e", crit: "Criterion 3: A Focus on Learners and Learning", desc: "The school can show evidence that students experience amazing learning through international opportunities, helping it be the School of Choice.", q: [
+        "Does the school collect examples from each international opportunity to highlight examples of amazing learning?",
+        "Do you share examples of amazing learning through international opportunities offered in your school (e.g. in brochures, posters, videos, assemblies)?",
+        "Do you share examples of amazing learning through international opportunities with the whole school community (e.g. newsletters, social media, virtual sessions, school website)?" ] },
+      { id: "4d", crit: "Criterion 4: Learning & Teaching", desc: "Students can talk about/demonstrate their learning from international opportunities and how it helps them get better.", q: [
+        "Can students in your school talk about life competencies they have developed and their learning outcomes as a result of international opportunities programmes (e.g. using the Life Competencies Framework, traffic lights or rubrics)?",
+        "Do you provide students with opportunities to showcase their learning from international opportunities to the school community (e.g. celebration events, displays, showcases)?",
+        "Do students in Stages 3 (ages 11-14) and 4 (ages 14-18) have examples that connect international opportunities and their Destination of Choice?" ] },
+      { id: "5a", crit: "Criterion 5: Evidence of Learning", desc: "The school has tools and processes in place for gathering evidence of progress towards the learning outcomes for international opportunities.", q: [
+        "Do learners in your school know about the learning outcomes of international opportunities programmes and the associated life competencies that they will develop?",
+        "Does your school gather evidence of student learning in international opportunities (e.g. self-assessment, portfolios, programme outputs)?",
+        "Does your school collect feedback from students about international opportunities?",
+        "Does your school have evidence that student feedback is used to improve international opportunities in your school?" ] },
+      { id: "6d", crit: "Criterion 6: Leadership for Learning", desc: "The school has appropriate structures and systems to support the successful implementation of International Opportunities.", q: [
+        "Does your school have a School ILOS Coordinator?",
+        "Do your school's programmes have the appropriate number of Programme ILOS Coordinators to support their implementation?",
+        "Has the team involved with ILOS in your school completed the relevant training (e.g. the ILOS Leadership or SCHILOS courses in the Learning Hub)?",
+        "Are all relevant team members involved in the creation of the ILOS strategy for the school?" ] },
+      { id: "8a", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers know the importance of international opportunities and their role to support intercultural understanding.", q: [
+        "Does the school provide guidance to parents/carers about how they can support their child's intercultural understanding through international opportunities?",
+        "Does your school share information about international opportunities with parents/carers (e.g. in newsletters, events, social media posts)?",
+        "Does your school provide information to parents about the importance of international opportunities (e.g. connections to future careers, life competencies students will develop)?" ] },
+      { id: "8c", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school communicates, celebrates and organises opportunities to develop intercultural understanding.", q: [
+        "Does your school host events on campus for parents/carers that highlight the outcomes of International Opportunities (e.g. showcases, awards ceremonies, celebration events)?",
+        "Does the school community have opportunities to engage with the outcomes of International Opportunities (e.g. through virtual galleries, video recordings of celebration events, newsletters)?" ] },
+      { id: "8d", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers are invited to provide feedback about international opportunities and this is used to make improvements.", q: [
+        "Does your school collect feedback from parents/carers about international opportunities?",
+        "Does your school have evidence that feedback from parents/carers is used to improve the international opportunities in your school?" ] }
+    ]
+  },
+  FP: {
+    name: "Future Pathways",
+    objective: "All ISP students graduate equipped with the knowledge, skills, confidence, and self-awareness to explore their interests and shape their futures. Students are empowered to successfully achieve their destination of choice.",
+    indicators: [
+      { id: "2a", crit: "Criterion 2: Shared Ideas", desc: "The school is explicit about the value of empowering students to make informed choices to be successful now and in their future pathways.", q: [
+        "Does your school share information with students, teachers and parents/carers intentionally promoting the important link between developing life competencies and success in future pathways?",
+        "Does your school tell students about the support available to help them make choices for their future pathway (e.g. curriculum options, career talks, 1:1 counselling)?" ] },
+      { id: "2e", crit: "Criterion 2: Shared Ideas", desc: "The school actively supports opportunities for students to make informed choices about their future pathways.", q: [
+        "Does your school arrange for external visitors (e.g. universities, employers, industry, alumni, parents/carers) to speak to students about future pathways?",
+        "Does your school provide the opportunity for students to visit workplaces (e.g. workplace visits, virtual internships, work experience)?",
+        "Does your school offer opportunities for students to ask questions about future pathways (e.g. 1:1 counselling, career talks, group discussions, events)?",
+        "Does your school have an up-to-date school profile (e.g. UCAS profile/US-style School Profile or similar) to inform universities about your school?" ] },
+      { id: "3d", crit: "Criterion 3: A Focus on Learners and Learning", desc: "The school has mapped opportunities for students to make informed choices about their future pathways at each age and stage.", q: [
+        "Does your school have an existing skills framework which maps skills development relevant to future careers across stages (e.g. national requirements, Skills Builder or the ISP Futures Framework linked to the ISP Life Competencies Framework)?",
+        "Does your school use the ISP Futures Framework to intentionally and explicitly promote the development of life competencies and their importance for future careers across all ages and stages?",
+        "Does your Future Pathways Adviser (or another teacher/leader) actively engage with Stages 1, 2, and 3 leaders (ages 2-14) to map opportunities for younger years?",
+        "Does your school have dedicated classroom time focused on exploring future careers at Stage 4 (ages 14-18)?" ] },
+      { id: "4b", crit: "Criterion 4: Learning & Teaching", desc: "Dedicated and trained Future Pathway Advisers nurture positive, supportive relationships with students.", q: [
+        "Does your school offer the opportunity for future pathways conversations with students in year groups younger than Stage 4 (i.e. younger than 14 years)?",
+        "Does your school provide 1:1 counselling to every graduating student?",
+        "Do you have a Future Pathway Adviser:Graduating Student ratio of 1:50 or better?" ] },
+      { id: "4f", crit: "Criterion 4: Learning & Teaching", desc: "Future Pathway Advisers empower students to make informed choices by removing barriers and ensuring equitable access to resources.", q: [
+        "Does your school host careers days, Future Pathway Festivals or similar events for students?",
+        "In Stage 3 (ages 11-14) and Stage 4 (ages 14-18), do students regularly use Unifrog or other Destination Platforms?",
+        "Does your school regularly promote scholarship opportunities (e.g. ISP Scholarships with partners or the Concourse platform)?" ] },
+      { id: "6e", crit: "Criterion 6: Leadership for Learning", desc: "The school has dedicated Future Pathway Adviser(s) to effectively empower students to make informed choices.", q: [
+        "Does your school participate in, and/or contribute to the wider ISP Future Pathways community (e.g. conferences, regional activities, ISP Futures Framework)?",
+        "Does your school have a Future Pathways Adviser who has completed Tiers 1 and 2 of the Future Pathways Professional Development Framework?",
+        "Does your school submit Future Pathways Destination Data for your graduating cohort to ISP Future Pathways central team?",
+        "Is time allocated (e.g. assembly/home room/class time) for your graduating students to complete the Global Student Survey?" ] },
+      { id: "8a", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers know the value of students making informed choices about their future learning pathways.", q: [
+        "Does your school inform parents/carers of their role in supporting their child to make informed decisions about their Future Pathway and provide guidance and resources?",
+        "Does your school clearly communicate their Future Pathways offering to parents/carers through a range of channels (e.g. newsletters, social media, information sessions, events)?",
+        "Does your school share information with parents/carers about the non-university pathway options for students including gap years, employment, volunteering opportunities?" ] },
+      { id: "8c", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school organises and promotes Future Pathways opportunities for students and parents/carers.", q: [
+        "Does your school encourage parents/carers to engage in conversations with Future Pathways Advisers regarding future pathways?",
+        "Does your school provide information to parents/carers about future careers (e.g. the ISP A-Z Parent Speaker series or other resources)?",
+        "Does your school invite parents/carers to attend or contribute to online or in-person career days, university fairs or similar events?",
+        "Does your school share information with parents/carers about relevant scholarship opportunities?",
+        "Does your school share information with parents/carers about the Future Pathways resources available to them (e.g. in Unifrog and/or other destination platforms)?" ] },
+      { id: "8d", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school continuously improves its Future Pathways opportunities, drawing on feedback from parents/carers.", q: [
+        "Does your school have systems and/or opportunities for parents/carers to discuss and give feedback on Future Pathways initiatives (e.g. events, meetings, surveys, feedback tools)?",
+        "Does your school consider feedback from parents/carers for the purpose of continuously improving Future Pathways initiatives?" ] }
+    ]
+  },
+  LC: {
+    name: "Life Competencies",
+    objective: "ISP students experience an internationally recognised, holistic education which helps them understand, develop and demonstrate the life competencies they need to be successful now and throughout their lifetime.",
+    indicators: [
+      { id: "2a", crit: "Criterion 2: Shared Ideas", desc: "The school has an identified set of life competencies - mapped against ISP's Big Five / 15 - and is explicit about how these connect to learners.", q: [
+        "Does your school have an agreed set of life competencies, values, or learner attributes (e.g. ISP Big 5/15, IB Learner Profile, national requirements, or your own framework)?",
+        "Does your school have an agreed set of life competencies, values, or learner attributes which either is ISP Big 5/15 or is mapped and aligned to the ISP Big 5/15?",
+        "Has your school clearly articulated a vision for the kinds of learners it is helping to develop, and how your agreed set of life competencies will support in achieving this vision?" ] },
+      { id: "2b", crit: "Criterion 2: Shared Ideas", desc: "Members of the school community know and understand the school's set of life competencies.", q: [
+        "Does your school have a set of agreed life competencies clearly visible and regularly communicated across the whole community (e.g. newsletters, displays, website, reports, assemblies, social media, marketing)?",
+        "Is information on life competencies shared in ways that make sense to learners of all ages?",
+        "Does your school have a set of agreed life competencies which are consistently visible and present in classrooms and lessons?" ] },
+      { id: "2d", crit: "Criterion 2: Shared Ideas", desc: "Students' actions, behaviours and attitudes, aligned to the school's set of life competencies, are evident within school and in the wider community.", q: [
+        "Do you see examples of most/all students' actions, behaviours, and attitudes being aligned to life competencies, values or learner attributes?",
+        "Do you see examples of most/all students actively applying life competencies in real-world settings, both in and beyond the classroom?",
+        "Do you see examples of how focusing on the development of life competencies has presented itself in students' learning?" ] },
+      { id: "2e", crit: "Criterion 2: Shared Ideas", desc: "Members of the school community understand the school's approach to helping students flourish and actively support and model these competencies.", q: [
+        "Is your school's approach to life competencies clearly documented and communicated for the school community (e.g. students, teachers and parents/carers know of specific methodologies, programmes, EdTech being used)?",
+        "Does your school provide regular opportunities to support your school community to engage and contribute to life competency learning (e.g. professional development, workshops, assemblies)?",
+        "Do you see examples of most/all teachers modelling life competencies?",
+        "Does your school's Senior Leadership Team support the development of life competencies learning across all areas of the school and community?" ] },
+      { id: "3d", crit: "Criterion 3: A Focus on Learners and Learning", desc: "The school has mapped and sequenced what life competencies need to be learned, taught and assessed at each age and stage.", q: [
+        "Does the school have an agreed curriculum for Life Competencies, which details the Knowledge, Skills and Understanding being targeted at each age and stage?",
+        "Has your school mapped and sequenced the learning and teaching of these Knowledge, Skills and Understanding across the full range of subjects, as well as the pastoral and co-curricular programmes?",
+        "Are programmes like ILOS, Future Pathways, and extra-curricular activities intentionally and explicitly used for students to develop and demonstrate life competencies?" ] },
+      { id: "4a", crit: "Criterion 4: Learning & Teaching", desc: "Learners and the development of their life competencies are an explicit part of the design and facilitation of learning.", q: [
+        "Is the learning of life competencies intentionally planned and integrated for all age groups across a range of subjects and learning contexts—rather than being taught in isolation?",
+        "Do most/all of your non-academic learning programmes (e.g. extra-curricular, ILOS and Future Pathways offerings) clearly reflect and support the development of life competencies?",
+        "Are teachers given time and support to engage in collaborative planning to ensure the clear progression of life competencies across ages and stages?" ] },
+      { id: "4d", crit: "Criterion 4: Learning & Teaching", desc: "Students can talk about/demonstrate the ways they are getting better in their life competencies and adjust their learning in response to feedback.", q: [
+        "Can most/all students talk about the life competencies and provide examples of where and how they are being developed?",
+        "Can most/all students talk about their own life competencies (e.g. their strengths, weaknesses, and the competencies they want to improve the most)?",
+        "Can most/all students provide examples of how they have got better in specific life competencies and how that has happened?" ] },
+      { id: "5a", crit: "Criterion 5: Evidence of Learning", desc: "The school has tools and processes for gathering evidence of progress against its set of life competencies.", q: [
+        "Does your school use an agreed set of tools to regularly gather evidence of life competency development across most/all ages and stages (e.g. portfolios, rubrics, reflections, EdTech platforms)?",
+        "Does your school have a structured, school-wide process in place for reviewing and using evidence of students' life competencies development to inform and adjust learning experiences?",
+        "Are students' life competencies included in reports to parents/carers or discussed in teacher-parent meetings with a clear focus on next steps and how to improve?",
+        "Do you use Learning Visits to look for evidence of life competencies being developed and to identify whether they are a positive factor in student learning?" ] },
+      { id: "5e", crit: "Criterion 5: Evidence of Learning", desc: "Teachers know their students well and use evidence of learning to adjust their practice in developing life competencies.", q: [
+        "Do most/all teachers have access to recent data/evidence relating to the developing life competencies of their students that enables them to adjust their practice?",
+        "Do most/all teachers receive or have access to support and professional development on how to use data on life competencies to adapt and adjust their teaching practice?",
+        "Do most/all students receive regular feedback on how they are getting better in life competencies and how they can improve (e.g. rubrics, traffic lights, success criteria)?" ] },
+      { id: "5f", crit: "Criterion 5: Evidence of Learning", desc: "Students know the different ways their life competencies learning can be assessed and evidenced and can use feedback to get better.", q: [
+        "Can most/all students talk about how and when their life competencies are evidenced and assessed?",
+        "Do most/all students have regular structured opportunities to reflect on their life competencies and set personal goals for improvement?",
+        "Can most/all students provide evidence of how their life competencies have developed throughout their school journey (e.g. house points, awards, community service, Duke of Edinburgh)?" ] },
+      { id: "8a", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers know the school's set of life competencies and their roles in supporting their child to develop these.", q: [
+        "Is your school's set of life competencies clearly communicated to parents/carers through a range of channels (e.g. reports, newsletters, social media, events, parent/carer evenings)?",
+        "Do you communicate to parents/carers how life competencies support their child's success—now and in their future education, career and life?",
+        "Does your school provide parents/carers with guidance, resources, or opportunities to help them support their child's life competency development at home and in the community?" ] },
+      { id: "8b", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school provides updates to parents/carers about their child's life competencies learning and invites ongoing feedback.", q: [
+        "Do you provide parents/carers with regular updates about their child's life competency development (e.g. clearly referenced in progress reports, newsletters, certificates, celebrations)?",
+        "Does your school have systems for parents/carers to discuss and give feedback on life competencies (e.g. conferences, events, feedback tools)?",
+        "Are there opportunities for parents/carers to actively participate in life competency development, such as classroom involvement or parent-led workshops?" ] }
+    ]
+  },
+  AA: {
+    name: "Academic Achievement",
+    objective: "Every ISP school is able to demonstrate sustained improvements in Academic Achievement (progress and attainment) across all ages and stages, leading to levels above local, national and international benchmarks.",
+    indicators: [
+      { id: "2a", crit: "Criterion 2: Shared Ideas", desc: "The school is explicit about its beliefs about learning and the kind of learners it is helping to develop.", q: [
+        "Does the school have a clear vision for Academic Achievement that communicates its aspirations for optimising student progress and attainment, and is this shared with students, parents and the wider community?",
+        "Is the school explicit about how it intentionally drives Academic Achievement through specific systems, approaches and processes (e.g. standardised testing, EdTech, grouping of students, subject choices)?",
+        "Are the Shared Ideas about Academic Achievement consistent and embedded across all phases of the school (e.g. Early Years, Elementary, Senior School)?" ] },
+      { id: "3c", crit: "Criterion 3: A Focus on Learners and Learning", desc: "Leaders and teachers commit to 'getting better' through reflective professional learning and inquiry.", q: [
+        "Does the school have processes to ensure that teachers are informed and up to date with all relevant changes to content or requirements for curriculums, external exams and/or qualifications?",
+        "Do most/all teachers (including those new to the school) have the requisite training and experience to confidently teach their assigned subjects and optimise outcomes, especially those delivering high-stakes exam courses?",
+        "Is there an organised and collaborative approach to the ongoing upskilling of teachers in the use of emerging AI and EdTech tools (including ISP's AI Toolbox - AI Tutor Buddy)?" ] },
+      { id: "4a", crit: "Criterion 4: Learning & Teaching", desc: "Learners and their learning are central to the design and facilitation of learning outcomes, content and experiences.", q: [
+        "Does the school actively ensure that most/all students (especially those sitting external high-stakes exams) know how to revise efficiently and effectively at home?",
+        "Do students have opportunities to practice under exam conditions for most/all subjects prior to sitting high-stakes external exams (e.g. mock exams, timed practice papers)?",
+        "Does the school regularly review its approach to preparing students for external exams to ensure an optimal level of support and monitoring during the lead up?" ] },
+      { id: "4c", crit: "Criterion 4: Learning & Teaching", desc: "Teachers understand the types and phases of learning and can demonstrate the most effective ways of learning, teaching and assessing.", q: [
+        "Does the school have an agreed pedagogy for revision lessons, aligned with our Shared Ideas, that is implemented consistently by most/all teachers?",
+        "In most/all lessons where students receive personalised feedback, is there time and opportunity provided for students to intentionally utilise this feedback, practice and get better?",
+        "Are there shared expectations for effective lesson planning that support teachers to get better at designing learning (including strategic use of the ISP AI Toolbox)?",
+        "Is there evidence to show that the school supports students to be successful in external exams/qualifications that have a strong coursework element?",
+        "Are most/all teachers responsible for coursework-based subjects able to accurately moderate and judge the quality of students' work in alignment with external exam boards' criteria?" ] },
+      { id: "4d", crit: "Criterion 4: Learning & Teaching", desc: "Students can talk about/demonstrate their learning and adjust their learning in response to feedback.", q: [
+        "Do most/all students know the knowledge/skills that they need to get better at, and the best ways to achieve this?",
+        "In most/all lessons, do students reflect on and talk about their learning (e.g. strengths, weaknesses and what they want to get better at – Learning Out Loud)?",
+        "Does the school provide most/all students (especially those sitting high-stakes external exams) with a Target Grade based on prior attainment and progress?",
+        "Do students with Target Grades know what they are and why they are important?" ] },
+      { id: "4f", crit: "Criterion 4: Learning & Teaching", desc: "Students make progress through personalisation of learning and the identification and removal of barriers to learning.", q: [
+        "Is there a consistent approach and/or well-shared expectations relating to differentiation in lessons, across all ages and subjects, to meet the learning needs of most/all students?",
+        "Is there strategic use of AI and EdTech to support the personalisation of learning where appropriate (e.g. ISP's AI Toolbox - AI Tutor Buddy)?",
+        "Is the average progress of students (measured via GL Progress Testing or MAP Growth) higher than the benchmark level?",
+        "Is the average attainment of students in external exams consistently above the local/national benchmark?",
+        "Is the average attainment of students in external exams increasing annually compared to the local/national benchmark in line with the ISP objective of +0.5% per year?",
+        "Does the school have robust processes and expertise to ensure that all students sitting external exams with an identified Special Educational Need are properly registered and provided with appropriate concessions or access arrangements?",
+        "Does the school offer a choice of pathways or exam types in the senior years to enable all graduating students to be successful in achieving a valuable qualification and accessing their Destination of Choice?" ] },
+      { id: "5a", crit: "Criterion 5: Evidence of Learning", desc: "Leaders, teachers, students and parents/carers know the tools and processes used to gather evidence of learning.", q: [
+        "Does the school have an agreed schedule and calendar for the regular and periodic collection of academic data - both internal and external - across all departments and ages?",
+        "Does the school have a coherent and unified approach to grading and the types of data being collected across the school that allows students' progress and attainment to be continuously tracked over different years and phases?" ] },
+      { id: "5b", crit: "Criterion 5: Evidence of Learning", desc: "Leaders and teachers aggregate and analyse multiple sources of evidence about learning and triangulate these to self-evaluate and set targets.", q: [
+        "Does the school have a single, secure and centrally maintained database/system for storing key academic data for all students that is accessible to all relevant staff and stakeholders (e.g. ISAMs)?",
+        "Do most/all teachers know how to access data and dashboards provided by external exam boards to evaluate the performance of individuals and groups of students (including MAP and/or GL dashboards)?",
+        "Are there robust and consistent processes for reviewing academic achievement (attainment and progress) embedded across all phases of the school?",
+        "Is the necessary time and training provided to ensure that most/all teachers and leaders are able to correctly analyse and use academic achievement data?" ] },
+      { id: "5c", crit: "Criterion 5: Evidence of Learning", desc: "Evidence from standardised and external assessments enables schools to evaluate progress and attainment against benchmarks.", q: [
+        "Does the school deliver Progress Testing (using GL Progress Testing or MAP Growth) in line with the ISP Academic Achievement Policy?",
+        "Does the school deliver curriculum-specific External Exams to students at 16-18 years-old, or when graduating, in line with the ISP Academic Achievement Policy?",
+        "Are leaders in the school confident in using the ISP KPIs for Attainment and Progress to make conclusions about student outcomes (i.e. Delta, Change in Delta, Average Change in Percentile Position)?" ] },
+      { id: "5d", crit: "Criterion 5: Evidence of Learning", desc: "Leaders and teachers engage in learning-focused visits and inquiries to gather and document evidence of learning in real time.", q: [
+        "Does the school have an agreed and shared annual target for the percentage of Learning Visits being evaluated as \"High Impact\"?",
+        "Are Learning Visits used in a targeted way to improve learning and teaching for students or in specific subjects identified as a concern?",
+        "Does the school use Learning Visits to actively review and improve the impact of revision lessons?",
+        "Does the school use Learning Visits and other approaches to regularly review the impact of feedback on student learning?" ] },
+      { id: "5e", crit: "Criterion 5: Evidence of Learning", desc: "Teachers know their students and their learning well, and use evidence to adjust planning, learning, teaching and assessment.", q: [
+        "Does the school administer a standardised test (internal and/or external) to most/all newly enrolled students and record their baseline academic proficiency?",
+        "Do most/all departments have a strategic approach to internal assessments that enables accurate comparisons between groups of students either within the same year or from previous cohorts?",
+        "Do leaders and teachers know, and are they able to talk about, how attainment and progress differ across various demographics within the school (e.g. SEN, home language, enrolment date)?",
+        "Does the school capture Predicted Grades to systematically and regularly evaluate the likely outcomes of students entering high-stakes external exams?",
+        "Does the school have robust processes for using Predicted Grades to identify students at risk of underperforming against their Target Grade(s) and implement timely interventions?" ] },
+      { id: "5f", crit: "Criterion 5: Evidence of Learning", desc: "Students know the different ways their learning can be assessed and evidenced and can use feedback to get better.", q: [
+        "Is progress data from GL/MAP testing shared with students, and do students know what this data tells them about their progress?",
+        "Are academic reports shared directly with students, and is time allocated to ensure that most/all students know their current attainment and progress in all subjects?" ] },
+      { id: "6b", crit: "Criterion 6: Leadership for Learning", desc: "Leaders establish, model and drive a safe, open, caring, collaborative and inclusive atmosphere contributing to overall wellbeing.", q: [
+        "Is there a clear and consistently applied policy for homework/home learning that ensures that the QUALITY of work has a positive impact on learning, and that the QUANTITY of work is appropriate?",
+        "Is there a clearly defined and shared set of criteria to determine which students are eligible to choose certain subjects and/or pathways involving high-stakes external exams?",
+        "Are there sufficient and effective systems in place to monitor and support student wellbeing, in particular for those students sitting high-stakes external exams?" ] },
+      { id: "6d", crit: "Criterion 6: Leadership for Learning", desc: "Learning and teaching is monitored, supported and evaluated by coherent and collaborative structures, systems and processes.", q: [
+        "Do leaders systematically review both the curriculum and the learning of students to support groups/cohorts of students to achieve their maximum targeted outcomes?",
+        "Is there a system that provides targeted intensive support or mentoring for individual students at risk of not achieving their targeted outcomes in external exams?",
+        "Does the school complete an annual analysis of Predicted Grades compared to students' actual Final Grades to ensure most/all teachers make accurate predictions about student outcomes in high-stakes external exams?" ] },
+      { id: "8a", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "Parents/carers know the school's shared ideas about learners and learning and their roles in supporting their child.", q: [
+        "Does the school communicate regularly to parents the most recent data/information relating to the academic achievement of students (e.g. external exams, GL/MAP progress testing headlines, data from LIP resets and Learning Reviews)?",
+        "Does the school regularly communicate personalised feedback and instruction to parents/carers from across all age groups on how they can support their child's learning at home?",
+        "Does the school provide comprehensive support to parents to ensure they fully understand the processes, timelines and essential aspects of any high-stakes exams their children will sit?",
+        "Does the school provide a range of opportunities for parents to learn about how they can support their child in preparing for high-stakes external exams?" ] },
+      { id: "8b", crit: "Criterion 8: In Partnership with Parents & Carers", desc: "The school provides updates to parents/carers about their child's learning and invites ongoing feedback and dialogue.", q: [
+        "Do most/all academic reports to parents/carers include data or commentary on both the Attainment and Progress of their child?",
+        "Does the school share results from Progress Testing with parents in an open and transparent way that invites dialogue and opportunities to improve personalisation of learning?",
+        "Does the school share Target Grades and/or Predicted Grades with parents to inform them about their child's progress towards their final high-stakes exams?",
+        "Is the school pro-active in contacting parents and involving them when individual students are at risk of not reaching their targeted outcomes in high-stakes exams?" ] },
+      { id: "9b", crit: "Criterion 9: Learning Improvement Planning", desc: "The school has structures to plan for, contribute to, implement, evaluate and revise the LIP.", q: [
+        "Is there a consistent annual process for reviewing the targets set the previous year and agreeing on whether they were adequately met?",
+        "Are there robust processes in place to ensure that all external exam data—including Progress Testing—is thoroughly reviewed, so that most/all teachers are aware of the topics, questions, or areas where students struggled?",
+        "Do all improvement targets relating to Academic Achievement clearly state the moments during the year, and the corresponding data points that will be used, to review progress towards the targeted outcome?" ] },
+      { id: "9c", crit: "Criterion 9: Learning Improvement Planning", desc: "Leaders and teachers are accountable for their part in learning improvement planning, sharing and documenting evidence, action steps, time frames and responsibilities.", q: [
+        "Do academic leaders for most/all departments/year groups produce an annual improvement plan that details the actions to be taken to improve learning in specific areas?",
+        "Do most/all departments/year groups agree and share annual numeric targets that define how much learning will improve in specific areas during the following year?",
+        "Does the school agree and share annual numeric targets for the ISP Academic Achievement KPIs for External Exams and Progress Testing (Delta, Change in Delta, Average Increase in Percentile Position)?" ] }
+    ]
+  }
+};
+
+</script>
+<script>
+// ====================== ESTADO Y ALMACENAMIENTO ======================
+const RM = window.ROADMAPS;
+const RM_ORDER = ["ML","ILOS","FP","LC","AA"];
+const FAC_KEY_DEFAULT = ""; // la clave la define quien crea la sesión
+let ME = { pid: "p_"+Math.random().toString(36).slice(2,9), name:"", role:null }; // role: 'fac' | 'part'
+let POLL = null;
+let LOCAL = { roadmap:null }; // vista local
+
+// ==== Conexión a Supabase (REST / PostgREST) ====
+// La clave publishable va SOLO en el header apikey (no en Authorization).
+const SB_URL="https://swjxjxnxiodbvmblkaal.supabase.co";
+const SB_KEY="sb_publishable_x61MNVT9mLGKIrQckNJF2A_SmU5FHoK";
+const SB_TBL=SB_URL+"/rest/v1/roadmap_state";
+const SB_H={ "apikey":SB_KEY, "Content-Type":"application/json" };
+let SB_LAST_ERROR=null;
+
+async function sGet(k){
+  try{
+    const r=await fetch(`${SB_TBL}?id=eq.${encodeURIComponent(k)}&select=data`,{headers:SB_H});
+    if(!r.ok){ SB_LAST_ERROR="GET "+r.status; return null; }
+    const rows=await r.json();
+    if(!rows||!rows.length) return null;
+    const v=rows[0].data;
+    return (typeof v==='string')?v:JSON.stringify(v);
+  }catch(e){ SB_LAST_ERROR="GET net"; return null; }
+}
+async function sSet(k,v){
+  try{
+    const stored=(typeof v==='string')?v:JSON.stringify(v);
+    const r=await fetch(`${SB_TBL}?on_conflict=id`,{
+      method:'POST',
+      headers:{...SB_H,"Prefer":"resolution=merge-duplicates"},
+      body:JSON.stringify({id:k,data:stored,updated_at:new Date().toISOString()})
+    });
+    if(!r.ok){ SB_LAST_ERROR="SET "+r.status; }
+  }catch(e){ SB_LAST_ERROR="SET net"; }
+}
+async function sDel(k){
+  try{ await fetch(`${SB_TBL}?id=eq.${encodeURIComponent(k)}`,{method:'DELETE',headers:SB_H}); }catch(e){}
+}
+async function sList(prefix){
+  try{
+    const r=await fetch(`${SB_TBL}?id=like.${encodeURIComponent(prefix+'*')}&select=id`,{headers:SB_H});
+    if(!r.ok) return [];
+    const rows=await r.json();
+    return rows.map(x=>x.id);
+  }catch(e){ return []; }
+}
+// Prueba de conexión: escribe y lee una clave temporal
+async function sbSelfTest(){
+  const testKey="__selftest__";
+  await sSet(testKey,"ok_"+Date.now());
+  const back=await sGet(testKey);
+  return back && back.indexOf("ok_")===0;
+}
+
+// Claves:
+//  CFG                -> {facKey}  (clave de facilitador de esta herramienta)
+//  SESS::<RM>         -> estado por roadmap {indId, status, results, ver}
+//  V::<RM>::<ind>::<qi>::<pid> -> "Y"|"N"
+//  P::<pid>           -> nombre (registro de participante)
+function sessKey(rm){return "SESS::"+rm;}
+function voteKey(rm,ind,qi,pid){return "V::"+rm+"::"+ind+"::"+qi+"::"+pid;}
+function votePrefix(rm,ind){return "V::"+rm+"::"+ind+"::";}
+
+async function loadSess(rm){ const s=await sGet(sessKey(rm)); return s?JSON.parse(s):{indId:null,status:"lobby",results:{},ver:0}; }
+async function saveSess(rm,st){ st.ver=Date.now(); await sSet(sessKey(rm),st); }
+
+// ====================== UTILIDADES DE LÓGICA ======================
+function indById(rm,id){ return RM[rm].indicators.find(i=>i.id===id); }
+function alignmentFromMajorities(majorities){
+  // majorities: array de 'Y'|'N' (ya resueltos los empates)
+  const allY = majorities.every(m=>m==='Y');
+  const allN = majorities.every(m=>m==='N');
+  if(allY) return 'A';
+  if(allN) return 'NA';
+  return 'PA';
+}
+const ALIGN_LABEL={A:'Aligned',PA:'Partially Aligned',NA:'Not Aligned',NAPL:'No Aplica'};
+const ALIGN_POINTS={A:2,PA:1,NA:0};
+
+function computePct(rm,results){
+  let got=0, max=0;
+  RM[rm].indicators.forEach(ind=>{
+    const r=results[ind.id];
+    if(!r || r.alignment==='NAPL') return; // excluido del denominador
+    got+=ALIGN_POINTS[r.alignment]; max+=2;
+  });
+  if(max===0) return {pct:null,got,max};
+  return {pct: Math.round((got/max)*1000)/10, got, max};
+}
+
+// ====================== RENDER PRINCIPAL ======================
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+const app=()=>document.getElementById('app');
+
+function render(){
+  if(!ME.role){ renderEntry(); return; }
+  if(ME.role==='fac') renderFacilitator();
+  else renderParticipant();
+}
+
+// ---------- ENTRADA ----------
+function renderEntry(){
+  document.getElementById('roleTag').classList.add('hide');
+  document.getElementById('sessTag').classList.add('hide');
+  document.getElementById('btnLeave').classList.add('hide');
+  app().innerHTML=`
+  <div class="card">
+    <div class="eyebrow">Sesión de alineación de roadmaps</div>
+    <h1 style="margin:8px 0 6px;font-size:23px">Responder el roadmap en vivo</h1>
+    <p class="muted small" style="margin:0 0 20px">Cada participante responde Sí / No a las preguntas de reflexión de cada indicador desde su propio dispositivo. El conteo por pregunta y la alineación por indicador se calculan en la sesión. Al cerrar, se genera un PDF con los resultados.</p>
+    <label class="fld">Tu nombre o rol</label>
+    <input type="text" id="inName" placeholder="Ej: María — HoL" autocomplete="off">
+    <div class="divider"></div>
+    <div class="grid2">
+      <div>
+        <label class="fld">Entrar como participante</label>
+        <p class="tiny muted" style="margin:0 0 10px">Solo respondes Sí / No.</p>
+        <button class="btn wide sec" onclick="enterParticipant()">Entrar como participante</button>
+      </div>
+      <div>
+        <label class="fld">Entrar como facilitador</label>
+        <input type="password" id="inKey" placeholder="Clave de facilitador" autocomplete="off" style="margin-bottom:10px">
+        <button class="btn wide" onclick="enterFacilitator()">Entrar como facilitador</button>
+      </div>
+    </div>
+    <div id="entryMsg" class="tiny" style="color:var(--notaligned);margin-top:10px"></div>
+    <div class="banner info small" style="margin-top:18px">
+      <div><b>Primera vez que abres esta herramienta:</b> entra como facilitador y define la clave. Esa clave la compartes solo con quien deba conducir la sesión.</div>
+    </div>
+    <div id="connStatus" class="banner small" style="margin-top:10px;background:var(--na-soft);color:var(--na)">
+      <div>Verificando conexión con la base de datos…</div>
+    </div>
+  </div>`;
+  runConnCheck();
+}
+async function runConnCheck(){
+  const el=document.getElementById('connStatus'); if(!el) return;
+  const ok=await sbSelfTest();
+  if(ok){ el.style.background='var(--aligned-soft)'; el.style.color='var(--aligned)';
+    el.innerHTML='<div><b>Conexión correcta.</b> La base de datos responde desde este dispositivo y esta red. La sincronización entre dispositivos está operativa.</div>'; }
+  else{ el.style.background='var(--notaligned-soft)'; el.style.color='var(--notaligned)';
+    el.innerHTML='<div><b>No hay conexión con la base de datos desde este dispositivo/red.</b> '+(SB_LAST_ERROR?'(detalle: '+SB_LAST_ERROR+') ':'')+'Los votos no se sincronizarán aquí. Prueba desde otra red antes de usar en sesión.</div>'; }
+}
+
+async function enterParticipant(){
+  const n=document.getElementById('inName').value.trim();
+  if(!n){document.getElementById('entryMsg').textContent='Ingresa tu nombre o rol.';return;}
+  ME.name=n; ME.role='part';
+  await sSet("P::"+ME.pid, n);
+  startPoll(); render();
+}
+
+async function enterFacilitator(){
+  const n=document.getElementById('inName').value.trim();
+  const k=document.getElementById('inKey').value.trim();
+  if(!n){document.getElementById('entryMsg').textContent='Ingresa tu nombre o rol.';return;}
+  if(!k){document.getElementById('entryMsg').textContent='Ingresa una clave de facilitador.';return;}
+  const cfg=await sGet("CFG");
+  if(!cfg){
+    // Primera vez: esta clave queda registrada
+    await sSet("CFG",{facKey:k});
+  } else {
+    const c=JSON.parse(cfg);
+    if(c.facKey!==k){document.getElementById('entryMsg').textContent='Clave incorrecta.';return;}
+  }
+  ME.name=n; ME.role='fac';
+  startPoll(); render();
+}
+
+function leaveSession(){
+  if(POLL){clearInterval(POLL);POLL=null;}
+  ME.role=null; LOCAL.roadmap=null;
+  render();
+}
+
+// ====================== VISTA FACILITADOR ======================
+async function renderFacilitator(){
+  document.getElementById('roleTag').textContent='Facilitador'; document.getElementById('roleTag').className='role-tag fac';
+  document.getElementById('roleTag').classList.remove('hide');
+  document.getElementById('btnLeave').classList.remove('hide');
+
+  if(!LOCAL.roadmap){ renderRoadmapSelector(); return; }
+  const rm=LOCAL.roadmap;
+  document.getElementById('sessTag').textContent=RM[rm].name; document.getElementById('sessTag').classList.remove('hide');
+  const st=await loadSess(rm);
+
+  // Determinar indicador actual (primero sin resultado, o el marcado en st.indId)
+  const inds=RM[rm].indicators;
+  let curId=st.indId;
+  if(!curId){ const nxt=inds.find(i=>!st.results[i.id]); curId=nxt?nxt.id:inds[0].id; st.indId=curId; }
+  const cur=indById(rm,curId);
+  const done=inds.filter(i=>st.results[i.id]).length;
+  const pctinfo=computePct(rm,st.results);
+
+  // Conteo de votos por pregunta del indicador actual
+  const counts=await tallyVotes(rm,curId,cur.q.length);
+
+  let html=`
+  <div class="prog">
+    <button class="btn ghost sm" onclick="LOCAL.roadmap=null;render()">◂ Roadmaps</button>
+    <span><b>${RM[rm].name}</b></span><span>·</span>
+    <span>${done}/${inds.length} indicadores cerrados</span>
+    ${pctinfo.pct!==null?`<span>·</span><span>Alineación: <b>${pctinfo.pct}%</b></span>`:''}
+    <div class="chipbar" style="width:100%">${inds.map(i=>{
+      const r=st.results[i.id]; const cls=r?('done '+r.alignment):''; const isc=i.id===curId?'current':'';
+      return `<div class="chip ${cls} ${isc}" title="${i.id}" onclick="jumpTo('${rm}','${i.id}')">${i.id}</div>`;
+    }).join('')}</div>
+  </div>`;
+
+  // Panel del indicador actual
+  const alreadyClosed=!!st.results[curId];
+  html+=`<div class="card">
+    <div class="eyebrow">${esc(cur.crit)}</div>
+    <div style="display:flex;align-items:baseline;gap:12px;margin:6px 0 4px;flex-wrap:wrap">
+      <span class="ind-code">${cur.id}</span>
+      ${alreadyClosed?renderPill(st.results[curId].alignment):'<span class="pill NAPL" style="background:#EEF1F3">En votación</span>'}
+    </div>
+    <p class="small muted" style="margin:0 0 4px">${esc(cur.desc)}</p>
+    <div class="tiny muted">${cur.q.length} preguntas de reflexión · voto Sí / No por dispositivo</div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn sec sm" onclick="markNA('${rm}','${curId}')">Marcar indicador como “No Aplica”</button>
+      <button class="btn sec sm" onclick="clearVotes('${rm}','${curId}',${cur.q.length})">Reiniciar votos de este indicador</button>
+    </div>
+  </div>`;
+
+  // Preguntas con conteos
+  html+=cur.q.map((q,qi)=>{
+    const c=counts[qi]; const total=c.y+c.n;
+    let maj = c.y>c.n?'y':(c.n>c.y?'n':'tie');
+    // aplicar decisión de empate guardada si existe
+    const tieDec=(st.results[curId] && st.results[curId].ties && st.results[curId].ties[qi]);
+    let majTag = maj==='y'?`<span class="majtag y">Mayoría: Sí</span>`
+      : maj==='n'?`<span class="majtag n">Mayoría: No</span>`
+      : (total===0?'':`<span class="majtag tie">Empate</span>`);
+    return `<div class="qcard">
+      <div class="qnum">Pregunta ${qi+1}</div>
+      <div class="qtext">${esc(q)}</div>
+      <div class="count-row">
+        <div class="cbar y"><span>Sí</span><span class="big">${c.y}</span></div>
+        <div class="cbar n"><span>No</span><span class="big">${c.n}</span></div>
+      </div>
+      <div class="tiny muted" style="margin-top:7px">${total} respuesta(s) recibida(s) ${majTag}</div>
+    </div>`;
+  }).join('');
+
+  // Botón cerrar indicador
+  const anyTie=counts.some(c=>c.y===c.n && (c.y+c.n)>0);
+  const noVotes=counts.every(c=>(c.y+c.n)===0);
+  html+=`<div class="card">
+    ${noVotes?'<div class="banner warn small" style="margin-bottom:12px">Aún no hay respuestas para este indicador.</div>':''}
+    ${anyTie?'<div class="banner warn small" style="margin-bottom:12px">Hay empate en al menos una pregunta. Al cerrar, deberás decidir la mayoría de esa(s) pregunta(s).</div>':''}
+    <button class="btn wide" onclick="closeIndicator('${rm}','${curId}')" ${noVotes?'disabled':''}>Cerrar indicador y calcular alineación</button>
+  </div>`;
+
+  // Resultados acumulados + PDF
+  html+=renderResultsPanel(rm,st,pctinfo);
+
+  app().innerHTML=html;
+}
+
+async function tallyVotes(rm,indId,nq){
+  const counts=Array.from({length:nq},()=>({y:0,n:0}));
+  try{
+    const pref='V::'+rm+'::'+indId+'::';
+    const r=await fetch(`${SB_TBL}?id=like.${encodeURIComponent(pref+'*')}&select=id,data`,{headers:SB_H});
+    if(r.ok){
+      const rows=await r.json();
+      for(const row of rows){
+        const parts=row.id.split("::"); // V,rm,ind,qi,pid
+        const qi=parseInt(parts[3],10);
+        const v=(typeof row.data==='string')?row.data:JSON.stringify(row.data);
+        if(qi>=0&&qi<nq){ if(v==='Y')counts[qi].y++; else if(v==='N')counts[qi].n++; }
+      }
+    }
+  }catch(e){}
+  return counts;
+}
+
+function renderPill(a){return `<span class="pill ${a}">${ALIGN_LABEL[a]}</span>`;}
+
+function renderResultsPanel(rm,st,pctinfo){
+  const inds=RM[rm].indicators;
+  const closed=inds.filter(i=>st.results[i.id]);
+  if(closed.length===0) return '';
+  let rows=inds.map(i=>{
+    const r=st.results[i.id];
+    if(!r) return `<tr><td><b>${i.id}</b></td><td class="muted tiny">pendiente</td><td></td></tr>`;
+    return `<tr><td><b>${i.id}</b></td><td>${renderPill(r.alignment)}</td><td class="tiny muted">${r.alignment==='NAPL'?'excluido del %':(ALIGN_POINTS[r.alignment]+' / 2 pts')}</td></tr>`;
+  }).join('');
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px">
+      <div><div class="eyebrow">Resultado acumulado</div>
+      <div class="pct-big">${pctinfo.pct!==null?pctinfo.pct+'%':'—'}</div>
+      <div class="tiny muted">${pctinfo.got} / ${pctinfo.max} pts sobre indicadores aplicables · escala A=2 · PA=1 · NA=0</div></div>
+      <button class="btn" onclick="generatePDF('${rm}')">Descargar PDF de cierre</button>
+    </div>
+    <table class="result-table">
+      <thead><tr><th>Indicador</th><th>Alineación</th><th>Puntos</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--aligned)"></span>Aligned = 2</span>
+      <span><span class="sw" style="background:var(--partial)"></span>Partially = 1</span>
+      <span><span class="sw" style="background:var(--notaligned)"></span>Not Aligned = 0</span>
+      <span><span class="sw" style="background:var(--na)"></span>No Aplica = excluido</span>
+    </div>
+  </div>`;
+}
+
+async function jumpTo(rm,indId){ const st=await loadSess(rm); st.indId=indId; await saveSess(rm,st); render(); }
+
+async function markNA(rm,indId){
+  showModal(`<h3 style="margin:0 0 8px">Marcar ${indId} como “No Aplica”</h3>
+   <p class="small muted">Este indicador se excluirá del denominador del %. No se somete a votación.</p>
+   <div class="row" style="margin-top:14px;justify-content:flex-end">
+     <button class="btn sec sm" onclick="closeModal()">Cancelar</button>
+     <button class="btn sm" onclick="confirmNA('${rm}','${indId}')">Confirmar No Aplica</button>
+   </div>`);
+}
+async function confirmNA(rm,indId){
+  const st=await loadSess(rm);
+  st.results[indId]={alignment:'NAPL',counts:[],na:true,ver:Date.now()};
+  advanceCursor(rm,st,indId); await saveSess(rm,st); closeModal(); render();
+}
+
+async function clearVotes(rm,indId,nq){
+  const keys=await sList(votePrefix(rm,indId));
+  for(const k of keys) await sDel(k);
+  render();
+}
+
+function advanceCursor(rm,st,justClosedId){
+  const inds=RM[rm].indicators;
+  const nxt=inds.find(i=>!st.results[i.id]);
+  st.indId=nxt?nxt.id:justClosedId;
+}
+
+async function closeIndicator(rm,indId){
+  const cur=indById(rm,indId);
+  const counts=await tallyVotes(rm,indId,cur.q.length);
+  // detectar empates
+  const ties=[];
+  counts.forEach((c,qi)=>{ if((c.y+c.n)>0 && c.y===c.n) ties.push(qi); });
+  if(ties.length>0){ resolveTies(rm,indId,counts,ties,{}); return; }
+  finalizeIndicator(rm,indId,counts,{});
+}
+
+function resolveTies(rm,indId,counts,ties,decided){
+  const cur=indById(rm,indId);
+  const pending=ties.filter(qi=>!(qi in decided));
+  if(pending.length===0){ finalizeIndicator(rm,indId,counts,decided); return; }
+  const qi=pending[0];
+  showModal(`<div class="eyebrow">Empate · ${indId}</div>
+    <h3 style="margin:6px 0 4px">Pregunta ${qi+1}</h3>
+    <p class="small" style="margin:0 0 6px">${esc(cur.q[qi])}</p>
+    <p class="tiny muted">Sí: ${counts[qi].y} · No: ${counts[qi].n}. Como facilitador, define la mayoría de esta pregunta.</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn yesbtn wide" style="border:1px solid #BFD8D5" onclick="decideTie('${rm}','${indId}',${qi},'Y')">Registrar como Sí</button>
+      <button class="btn nobtn wide" style="border:1px solid #D2C7E6" onclick="decideTie('${rm}','${indId}',${qi},'N')">Registrar como No</button>
+    </div>`);
+  // guardar contexto temporal
+  window._tieCtx={rm,indId,counts,ties,decided};
+}
+function decideTie(rm,indId,qi,val){
+  const ctx=window._tieCtx; ctx.decided[qi]=val;
+  closeModal(); resolveTies(ctx.rm,ctx.indId,ctx.counts,ctx.ties,ctx.decided);
+}
+
+async function finalizeIndicator(rm,indId,counts,tieDecisions){
+  const cur=indById(rm,indId);
+  const majorities=counts.map((c,qi)=>{
+    if(qi in tieDecisions) return tieDecisions[qi];
+    return c.y>=c.n?'Y':'N'; // (empate ya resuelto arriba; aquí c.y>c.n o c.n>c.y)
+  });
+  const align=alignmentFromMajorities(majorities);
+  const st=await loadSess(rm);
+  st.results[indId]={
+    alignment:align,
+    counts:counts.map(c=>({y:c.y,n:c.n})),
+    majorities, ties:tieDecisions, na:false, ver:Date.now()
+  };
+  advanceCursor(rm,st,indId);
+  await saveSess(rm,st);
+  // ofrecer override
+  showModal(`<div class="eyebrow">Indicador ${indId} cerrado</div>
+    <h3 style="margin:6px 0 8px">Alineación calculada: ${ALIGN_LABEL[align]}</h3>
+    <p class="small muted">Basada en la mayoría por pregunta. Puedes mantenerla o ajustarla manualmente.</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn sm" onclick="closeModal();render()">Mantener ${ALIGN_LABEL[align]}</button>
+    </div>
+    <div class="divider"></div>
+    <p class="tiny muted" style="margin:0 0 8px">Ajustar manualmente:</p>
+    <div class="row">
+      <button class="btn sec sm" onclick="override('${rm}','${indId}','A')">Aligned</button>
+      <button class="btn sec sm" onclick="override('${rm}','${indId}','PA')">Partially</button>
+      <button class="btn sec sm" onclick="override('${rm}','${indId}','NA')">Not Aligned</button>
+    </div>`);
+}
+
+async function override(rm,indId,val){
+  const st=await loadSess(rm);
+  if(st.results[indId]){ st.results[indId].alignment=val; st.results[indId].overridden=true; st.results[indId].ver=Date.now(); }
+  await saveSess(rm,st); closeModal(); render();
+}
+
+// ---------- SELECTOR DE ROADMAP (facilitador) ----------
+async function renderRoadmapSelector(){
+  document.getElementById('sessTag').classList.add('hide');
+  let cards=await Promise.all(RM_ORDER.map(async rm=>{
+    const st=await loadSess(rm);
+    const done=RM[rm].indicators.filter(i=>st.results[i.id]).length;
+    const total=RM[rm].indicators.length;
+    return `<button class="rm-btn" onclick="openRoadmap('${rm}')">
+      <div class="rn">${RM[rm].name}</div>
+      <div class="ri">${total} indicadores · ${done} cerrados</div>
+    </button>`;
+  }));
+  app().innerHTML=`
+  <div class="card">
+    <div class="eyebrow">Facilitador · ${esc(ME.name)}</div>
+    <h1 style="font-size:21px;margin:8px 0 4px">Elige el roadmap de la sesión</h1>
+    <p class="small muted" style="margin:0 0 18px">El roadmap que abras será el que respondan los participantes conectados al mismo link.</p>
+    <div class="sel-grid">${cards.join('')}</div>
+    <div class="divider"></div>
+    <button class="btn sec sm" onclick="confirmResetAll()">Reiniciar resultados de un roadmap…</button>
+  </div>`;
+}
+async function openRoadmap(rm){
+  const st=await loadSess(rm); st.status='voting';
+  const nxt=RM[rm].indicators.find(i=>!st.results[i.id]);
+  st.indId=nxt?nxt.id:RM[rm].indicators[0].id;
+  await saveSess(rm,st);
+  LOCAL.roadmap=rm; render();
+}
+
+function confirmResetAll(){
+  showModal(`<h3 style="margin:0 0 8px">Reiniciar un roadmap</h3>
+   <p class="small muted">Borra los resultados y votos guardados de un roadmap para empezar una sesión nueva. No afecta a los demás.</p>
+   <div style="margin-top:12px">${RM_ORDER.map(rm=>`<button class="btn sec sm" style="margin:4px 4px 0 0" onclick="resetRoadmap('${rm}')">${RM[rm].name}</button>`).join('')}</div>
+   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn sec sm" onclick="closeModal()">Cerrar</button></div>`);
+}
+async function resetRoadmap(rm){
+  // borrar votos
+  for(const ind of RM[rm].indicators){
+    const keys=await sList(votePrefix(rm,ind.id));
+    for(const k of keys) await sDel(k);
+  }
+  await sSet(sessKey(rm),{indId:null,status:'lobby',results:{},ver:Date.now()});
+  closeModal(); render();
+}
+
+// ====================== VISTA PARTICIPANTE ======================
+let PART_LOCAL={rm:null,indId:null,answers:{}};
+async function renderParticipant(){
+  document.getElementById('roleTag').textContent='Participante'; document.getElementById('roleTag').className='role-tag';
+  document.getElementById('roleTag').classList.remove('hide');
+  document.getElementById('btnLeave').classList.remove('hide');
+
+  // Buscar el roadmap activo (status voting con indId), el más recientemente actualizado
+  let active=null;
+  for(const rm of RM_ORDER){
+    const st=await loadSess(rm);
+    if(st.status==='voting' && st.indId){
+      if(!active || st.ver>active.st.ver) active={rm,st};
+    }
+  }
+  if(!active){
+    document.getElementById('sessTag').classList.add('hide');
+    app().innerHTML=`<div class="card"><div class="wait"><div class="pulse"></div>
+      <div style="font-family:'Space Grotesk';font-weight:600;color:var(--ink)">Esperando al facilitador</div>
+      <div class="small muted" style="margin-top:6px">La sesión aparecerá aquí cuando se abra un roadmap. Mantén esta pantalla abierta.</div></div></div>`;
+    return;
+  }
+  const {rm,st}=active;
+  document.getElementById('sessTag').textContent=RM[rm].name; document.getElementById('sessTag').classList.remove('hide');
+  const cur=indById(rm,st.indId);
+
+  // reset local si cambió el indicador
+  if(PART_LOCAL.rm!==rm || PART_LOCAL.indId!==st.indId){
+    PART_LOCAL={rm,indId:st.indId,answers:{}};
+    // recuperar respuestas previas de este participante si existen
+    for(let qi=0;qi<cur.q.length;qi++){ const v=await sGet(voteKey(rm,st.indId,qi,ME.pid)); if(v) PART_LOCAL.answers[qi]=v; }
+  }
+  const closed=!!st.results[st.indId];
+
+  let html=`<div class="prog"><span><b>${RM[rm].name}</b></span><span>·</span><span>Indicador ${cur.id}</span></div>`;
+  html+=`<div class="card">
+    <div class="eyebrow">${esc(cur.crit)}</div>
+    <div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 4px"><span class="ind-code">${cur.id}</span></div>
+    <p class="small muted" style="margin:0">${esc(cur.desc)}</p>
+  </div>`;
+
+  if(closed){
+    html+=`<div class="card"><div class="banner info small">Este indicador ya fue cerrado por el facilitador. Espera al siguiente.</div></div>`;
+    app().innerHTML=html; return;
+  }
+
+  html+=cur.q.map((q,qi)=>{
+    const a=PART_LOCAL.answers[qi];
+    return `<div class="qcard ${a?'answered':''}">
+      <div class="qnum">Pregunta ${qi+1}</div>
+      <div class="qtext">${esc(q)}</div>
+      <div class="yn">
+        <button class="btn yesbtn ${a==='Y'?'on':''}" onclick="pAnswer(${qi},'Y')">Sí</button>
+        <button class="btn nobtn ${a==='N'?'on':''}" onclick="pAnswer(${qi},'N')">No</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const answered=Object.keys(PART_LOCAL.answers).length;
+  html+=`<div class="card">
+    <div class="tiny muted" style="margin-bottom:8px">${answered}/${cur.q.length} respondidas. Puedes cambiar tus respuestas hasta que el facilitador cierre el indicador.</div>
+    <div class="banner info small">Tus respuestas se registran automáticamente al tocar Sí o No.</div>
+  </div>`;
+  app().innerHTML=html;
+}
+
+async function pAnswer(qi,val){
+  const {rm,indId}=PART_LOCAL;
+  const st=await loadSess(rm);
+  if(st.results[indId]){ render(); return; } // ya cerrado
+  PART_LOCAL.answers[qi]=val;
+  await sSet(voteKey(rm,indId,qi,ME.pid), val);
+  // actualizar solo el botón sin re-render completo para fluidez
+  render();
+}
+
+// ====================== PDF ======================
+function generatePDF(rm){
+  const { jsPDF }=window.jspdf;
+  loadSess(rm).then(st=>{
+    const doc=new jsPDF({unit:'pt',format:'a4'});
+    const W=doc.internal.pageSize.getWidth(), M=40; let y=48;
+    const teal=[14,110,104], ink=[22,35,46], grey=[110,120,128];
+    const line=()=>{doc.setDrawColor(220,225,230);doc.line(M,y,W-M,y);y+=14;};
+    function pageIf(h){ if(y+h>doc.internal.pageSize.getHeight()-40){doc.addPage();y=48;} }
+
+    doc.setTextColor(...teal); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+    doc.text('SESIÓN DE ALINEACIÓN · ROADMAP ISP', M, y); y+=20;
+    doc.setTextColor(...ink); doc.setFontSize(19);
+    doc.text(RM[rm].name, M, y); y+=8; line();
+
+    const pctinfo=computePct(rm,st.results);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...grey);
+    const d=new Date();
+    doc.text('Fecha: '+d.toLocaleDateString('es')+'  ·  Facilitador: '+ME.name, M, y); y+=16;
+    doc.setTextColor(...ink); doc.setFont('helvetica','bold'); doc.setFontSize(13);
+    doc.text('Alineación del roadmap: '+(pctinfo.pct!==null?pctinfo.pct+'%':'—')+'   ('+pctinfo.got+' / '+pctinfo.max+' pts)', M, y); y+=8;
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...grey);
+    y+=6; doc.text('Escala: Aligned = 2 · Partially Aligned = 1 · Not Aligned = 0 · No Aplica = excluido del %', M, y); y+=14; line();
+
+    RM[rm].indicators.forEach(ind=>{
+      const r=st.results[ind.id];
+      pageIf(70);
+      doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...ink);
+      doc.text(ind.id, M, y);
+      const alignTxt = r?ALIGN_LABEL[r.alignment]:'Pendiente';
+      doc.setTextColor(...teal); doc.setFontSize(11);
+      doc.text(alignTxt, M+50, y); y+=13;
+      doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...grey);
+      const dl=doc.splitTextToSize(ind.crit+' — '+ind.desc, W-2*M); doc.text(dl,M,y); y+=dl.length*10+2;
+      if(r && r.counts && r.counts.length){
+        doc.setFontSize(9); doc.setTextColor(...ink);
+        ind.q.forEach((q,qi)=>{
+          pageIf(30);
+          const c=r.counts[qi]||{y:0,n:0};
+          const maj=r.majorities?r.majorities[qi]:(c.y>=c.n?'Y':'N');
+          const ql=doc.splitTextToSize((qi+1)+'. '+q, W-2*M-90);
+          doc.setTextColor(...ink);doc.text(ql,M,y);
+          const yy=y;
+          doc.setTextColor(...grey);
+          doc.text('Sí '+c.y+'  No '+c.n+'  ['+(maj==='Y'?'Sí':'No')+']', W-M-88, yy);
+          y+=Math.max(ql.length*10, 12)+3;
+        });
+      } else if(r && r.alignment==='NAPL'){
+        doc.setFontSize(9);doc.setTextColor(...grey);doc.text('Indicador marcado como No Aplica — excluido del %.',M,y);y+=12;
+      }
+      if(r&&r.overridden){doc.setFontSize(8);doc.setTextColor(180,83,9);doc.text('(Alineación ajustada manualmente por el facilitador)',M,y);y+=11;}
+      y+=6; line();
+    });
+
+    doc.save('Roadmap_'+rm+'_'+d.toISOString().slice(0,10)+'.pdf');
+  });
+}
+
+// ====================== MODALES / POLL ======================
+function showModal(html){ document.getElementById('modalBody').innerHTML=html; document.getElementById('overlay').classList.remove('hide'); }
+function closeModal(){ document.getElementById('overlay').classList.add('hide'); }
+
+let _rendering=false;
+async function poll(){
+  if(_rendering) return; if(document.getElementById('overlay').classList.contains('hide')===false && ME.role==='fac') return;
+  _rendering=true; try{ await render(); }catch(e){} _rendering=false;
+}
+function startPoll(){ if(POLL)clearInterval(POLL); POLL=setInterval(poll, 2500); }
+
+// Init
+render();
+</script>
+</body>
+</html>
